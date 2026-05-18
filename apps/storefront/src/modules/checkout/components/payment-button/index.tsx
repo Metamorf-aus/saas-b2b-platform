@@ -1,6 +1,7 @@
 "use client"
 
 import { isManual, isPaypal, isStripeLike } from "@/lib/constants"
+import { COST_CENTRES } from "@/lib/cost-centres"
 import { createCartApproval, initiatePaymentSession, placeOrder } from "@/lib/data/cart"
 import ErrorMessage from "@/modules/checkout/components/error-message"
 import Button from "@/modules/common/components/button"
@@ -44,8 +45,13 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
   const { requires_admin_approval, requires_sales_manager_approval } =
     cart.company?.approval_settings || {}
 
+  const costCentreCode = (cart as any).metadata?.cost_centre as string | undefined
+  const selectedCostCentre = COST_CENTRES.find((c) => c.code === costCentreCode)
+  const costCentreBypassesApproval = selectedCostCentre && !selectedCostCentre.requires_approval
+
   const requiresApproval =
-    requires_admin_approval || requires_sales_manager_approval
+    !costCentreBypassesApproval &&
+    (requires_admin_approval || requires_sales_manager_approval)
 
   const cartApprovalStatus = cart?.approval_status?.status
 
