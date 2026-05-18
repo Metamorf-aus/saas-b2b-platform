@@ -11,6 +11,7 @@ const FULFILLMENT_STATUS_LABEL: Record<string, { label: string; color: string }>
   not_fulfilled: { label: "Processing", color: "text-orange-500" },
   fulfilled:     { label: "Fulfillment created", color: "text-blue-500" },
   shipped:       { label: "Shipped", color: "text-green-600" },
+  delivered:     { label: "Delivered", color: "text-green-700" },
   cancelled:     { label: "Cancelled", color: "text-red-500" },
 }
 

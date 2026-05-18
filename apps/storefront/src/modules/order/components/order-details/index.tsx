@@ -12,6 +12,7 @@ const FULFILLMENT_STATUS_LABEL: Record<string, string> = {
   partially_fulfilled: "Partially fulfilled",
   shipped: "Shipped",
   partially_shipped: "Partially shipped",
+  delivered: "Delivered",
   cancelled: "Cancelled",
   returned: "Returned",
   partially_returned: "Partially returned",

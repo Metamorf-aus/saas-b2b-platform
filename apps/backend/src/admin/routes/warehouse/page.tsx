@@ -53,7 +53,7 @@ const useOrders = () =>
       const res = await sdk.admin.order.list({
         limit: 50,
         fields:
-          "id,display_id,status,metadata,items,customer,created_at,shipping_address",
+          "id,display_id,status,metadata,*items,*customer,created_at,+shipping_address",
       } as any)
       return (res as any).orders as any[]
     },
@@ -146,7 +146,7 @@ const DispatchModal = ({
         <div className="flex flex-col gap-1">
           <Label size="xsmall">Shipping To</Label>
           <div className="border border-ui-border-base rounded-md p-3 bg-ui-bg-subtle">
-            <Text className="text-sm">{shippingTo}</Text>
+            <Text className="text-sm text-ui-fg-base">{shippingTo}</Text>
           </div>
         </div>
 
@@ -247,6 +247,11 @@ const OrderCard = ({ order }: { order: any }) => {
                 ? { tracking_numbers: [dispatchData.tracking] }
                 : {},
             }
+          )
+
+          await sdk.client.fetch(
+            `/admin/fulfillments/${fulfillmentId}/mark-as-delivered`,
+            { method: "POST" }
           )
         }
       }
