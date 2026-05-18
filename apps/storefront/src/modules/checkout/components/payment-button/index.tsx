@@ -67,7 +67,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
     return <RequestApprovalButton cart={cart} notReady={notReady} />
   }
 
-  if (requiresApproval && cartApprovalStatus === ApprovalStatusType.APPROVED) {
+  if ((requiresApproval && cartApprovalStatus === ApprovalStatusType.APPROVED) || costCentreBypassesApproval) {
     return <ApprovedOrderButton cart={cart} notReady={notReady} data-testid={dataTestId} />
   }
 
