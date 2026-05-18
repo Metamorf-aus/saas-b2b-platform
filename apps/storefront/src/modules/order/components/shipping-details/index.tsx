@@ -63,24 +63,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           </div>
         )}
 
-        {(order as any).fulfillments?.flatMap((f: any) => f.shipments ?? [])
-          .flatMap((s: any) => s.tracking_numbers ?? [])
-          .filter(Boolean).length > 0 && (
-          <div className="mt-4">
-            <Heading level="h3" className="mb-2">
-              Tracking
-            </Heading>
-            {(order as any).fulfillments
-              .flatMap((f: any) => f.shipments ?? [])
-              .flatMap((s: any) => s.tracking_numbers ?? [])
-              .filter(Boolean)
-              .map((tn: string, i: number) => (
-                <Text key={i} className="txt-medium text-ui-fg-subtle">
-                  {tn}
-                </Text>
-              ))}
-          </div>
-        )}
+
       </>
     )
   )
