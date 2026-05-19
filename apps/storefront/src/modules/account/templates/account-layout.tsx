@@ -17,7 +17,7 @@ const AccountLayout: React.FC<AccountLayoutProps> = async ({
     ? await listApprovals({
         type: ApprovalType.ADMIN,
         status: ApprovalStatusType.PENDING,
-      })
+      }).catch(() => ({ carts_with_approvals: [] }))
     : { carts_with_approvals: [] }
 
   const numPendingApprovals = carts_with_approvals?.length || 0
