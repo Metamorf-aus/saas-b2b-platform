@@ -25,7 +25,7 @@ export default async function Orders() {
     approval_settings?.requires_sales_manager_approval
 
   const { carts_with_approvals } = customer
-    ? await listApprovals({ status: ApprovalStatusType.PENDING })
+    ? await listApprovals({ status: ApprovalStatusType.PENDING }).catch(() => ({ carts_with_approvals: [] }))
     : { carts_with_approvals: [] }
 
   return (
